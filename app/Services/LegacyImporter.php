@@ -169,6 +169,12 @@ class LegacyImporter
                 $a = $sheet->getCell('A'.$r)->getValue();
                 if (is_string($a) && preg_match("/'Payment Summary'!A(\d+)/", $a, $m)) {
                     $d = Excel::toDate($sheet->getCell('S'.$r)->getValue());
+                    if ($d && $d > now()->toDateString()) {
+                        // Tanggal di masa depan hampir pasti salah ketik tahun (mis. 12-12-2026 untuk 12-12-2025)
+                        $fixed = \Illuminate\Support\Carbon::parse($d)->subYear()->toDateString();
+                        $this->warn("Tanggal bayar {$d} pada sheet {$sheet->getTitle()} baris {$r} ada di masa depan; dianggap {$fixed}. Mohon dicek.");
+                        $d = $fixed;
+                    }
                     if ($d) {
                         $paidDates[(int) $m[1]] = $d;
                     }

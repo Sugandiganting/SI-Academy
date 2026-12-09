@@ -21,7 +21,10 @@ class BankTransactionController extends Controller
     {
         $accounts = BankAccount::orderBy('name')->get();
         $account = $accounts->firstWhere('id', $request->integer('account')) ?? $accounts->first();
-        $from = $request->input('from', now()->startOfMonth()->toDateString());
+        // Bawaan: dari awal bulan mutasi terakhir rekening ini (agar tidak kosong bila bulan berjalan belum ada mutasi)
+        $last = $account ? BankTransaction::where('bank_account_id', $account->id)->max('transaction_date') : null;
+        $defaultFrom = Carbon::parse(min($last ?? now()->toDateString(), now()->toDateString()))->startOfMonth()->toDateString();
+        $from = $request->input('from', $defaultFrom);
         $to = $request->input('to', now()->toDateString());
 
         $rows = collect();
