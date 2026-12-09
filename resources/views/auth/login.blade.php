@@ -6,18 +6,16 @@
     <title>Masuk · {{ setting('school_name') }}</title>
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=3">
 </head>
 <body class="login-bg d-flex align-items-center justify-content-center p-3">
 <div class="card shadow-lg" style="max-width:400px;width:100%">
     <div class="card-body p-4">
         <div class="text-center mb-4">
-            @if(setting('school_logo'))
-                <img src="{{ asset(setting('school_logo')) }}" style="height:70px" class="mb-2">
-            @else
-                <div class="text-brand mb-2"><i class="bi bi-tree-fill" style="font-size:3rem"></i></div>
-            @endif
-            <h1 class="h5 mb-0">{{ setting('school_name') }}</h1>
+            <img src="{{ school_logo() }}" alt="{{ setting('school_name') }}" style="max-height:150px;max-width:180px" class="mb-3">
+            <h1 class="visually-hidden">{{ setting('school_name') }}</h1>
             <div class="text-muted small">Sistem Informasi Keuangan Sekolah</div>
         </div>
         @include('partials.flash')

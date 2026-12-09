@@ -8,18 +8,16 @@
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}">
     <link rel="stylesheet" href="{{ asset('vendor/tom-select/tom-select.bootstrap5.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=2">
+    <link rel="icon" href="{{ asset('favicon.ico') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/apple-touch-icon.png') }}">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=3">
     @stack('head')
 </head>
 <body>
 @php $u = auth()->user(); @endphp
 <nav class="sidebar">
     <div class="brand d-flex align-items-center gap-2">
-        @if(setting('school_logo'))
-            <img src="{{ asset(setting('school_logo')) }}" alt="" style="height:38px;width:38px;object-fit:contain;background:#fff;border-radius:8px;padding:2px">
-        @else
-            <div class="bg-white text-brand rounded d-flex align-items-center justify-content-center" style="width:38px;height:38px"><i class="bi bi-tree-fill fs-5"></i></div>
-        @endif
+        <img src="{{ school_logo(true) }}" alt="Logo" class="brand-logo">
         <div>
             <div class="name">{{ setting('school_name') }}</div>
             <small>Sistem Keuangan Sekolah</small>

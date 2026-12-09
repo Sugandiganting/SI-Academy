@@ -3,11 +3,12 @@
 <head>
     <meta charset="utf-8">
     <title>@yield('title')</title>
+    <link rel="icon" href="{{ asset('favicon.ico') }}">
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
     <style>
         body { font-size: 12px; color: #222; background: #eee; }
         .sheet { background: #fff; max-width: 210mm; margin: 12px auto; padding: 14mm; box-shadow: 0 0 6px rgba(0,0,0,.15); }
-        .kop { border-bottom: 3px double #2f7d4f; padding-bottom: 8px; margin-bottom: 12px; }
+        .kop { border-bottom: 3px double #046531; padding-bottom: 8px; margin-bottom: 12px; }
         .kop .school { font-size: 18px; font-weight: 700; color: #1f5a37; }
         .money { text-align: right; white-space: nowrap; }
         table.table td, table.table th { padding: 4px 6px; }
@@ -27,9 +28,7 @@
 </div>
 <div class="sheet position-relative">
     <div class="kop d-flex align-items-center gap-3">
-        @if(setting('school_logo'))
-            <img src="{{ asset(setting('school_logo')) }}" style="height:60px">
-        @endif
+        <img src="{{ school_logo(true) }}" alt="Logo" style="height:64px">
         <div>
             <div class="school">{{ setting('school_name') }}</div>
             <div>{{ setting('school_address') }}</div>

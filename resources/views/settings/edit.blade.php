@@ -13,10 +13,11 @@
                 <div class="col-md-6"><label class="form-label">Email</label><input name="school_email" class="form-control" value="{{ $values['school_email'] }}"></div>
                 <div class="col-12"><label class="form-label">Logo</label>
                     <div class="d-flex align-items-center gap-3">
-                        @if($values['school_logo'])<img src="{{ asset($values['school_logo']) }}" style="height:56px">@endif
+                        <img src="{{ school_logo() }}" alt="Logo" style="height:64px">
                         <input type="file" name="logo" class="form-control" accept="image/*">
                     </div>
-                    @if($values['school_logo'])<div class="form-check mt-1"><input type="checkbox" class="form-check-input" name="remove_logo" value="1" id="rl"><label for="rl" class="form-check-label small">Hapus logo</label></div>@endif
+                    <div class="form-text">{{ $values['school_logo'] ? 'Memakai logo yang diunggah.' : 'Memakai logo bawaan Trihita Alam Eco School.' }} Unggah gambar lain hanya bila ingin mengganti.</div>
+                    @if($values['school_logo'])<div class="form-check mt-1"><input type="checkbox" class="form-check-input" name="remove_logo" value="1" id="rl"><label for="rl" class="form-check-label small">Hapus logo unggahan (kembali ke logo bawaan)</label></div>@endif
                 </div>
             </div></div>
 

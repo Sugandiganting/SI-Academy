@@ -20,7 +20,7 @@ di komputer lokal tanpa internet. Semua aset tampilan (Bootstrap, Chart.js, dll.
 | **Pengingat** | Kirim pengingat tagihan ke orang tua via **email** dan **WhatsApp** (link wa.me atau API WhatsApp seperti Fonnte), riwayat pengiriman |
 | **Kenaikan Kelas** | Pilih kelas asal → **centang siswa** → naik kelas / tinggal kelas / pindah kelas / lulus / tamat, tercatat di riwayat kelas |
 | **Referensi** | Tahun ajaran, kelas, jenis biaya (dengan nominal default), metode bayar, rekening bank, kategori pengeluaran |
-| **Pengaturan** | Identitas & logo sekolah, format nomor kwitansi/tagihan/pengeluaran, SMTP email, WhatsApp API, template pengingat |
+| **Pengaturan** | Identitas & logo sekolah (logo Trihita Alam sudah terpasang; bisa diganti dengan unggah gambar lain), format nomor kwitansi/tagihan/pengeluaran, SMTP email, WhatsApp API, template pengingat |
 | **Pengguna & Log** | Hak akses per peran, log aktivitas setiap perubahan data |
 | **Impor Data & Backup** | Impor file Excel lama (Payment Summary + Monitoring Pemasukan), unduh backup database |
 

@@ -85,3 +85,20 @@ if (! function_exists('terbilang')) {
         return trim(terbilang(intdiv($n, 1000000000000)).' triliun '.terbilang($n % 1000000000000));
     }
 }
+
+if (! function_exists('school_logo')) {
+    /**
+     * URL logo sekolah: logo yang diunggah di Pengaturan, atau logo bawaan.
+     * $mark = true → versi lambang saja (untuk ikon kecil / kop surat).
+     */
+    function school_logo(bool $mark = false): string
+    {
+        $custom = setting('school_logo');
+        if ($custom && is_file(public_path($custom))) {
+            return asset($custom);
+        }
+
+        return asset($mark ? 'images/logo-mark.png' : 'images/logo.png');
+    }
+}
+

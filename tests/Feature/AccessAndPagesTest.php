@@ -10,6 +10,7 @@ class AccessAndPagesTest extends FinanceTestCase
     {
         auth()->logout();
         $this->get('/')->assertRedirect('/login');
+        $this->get('/login')->assertOk()->assertSee('images/logo.png', false);
     }
 
     public function test_all_main_pages_render_for_admin(): void

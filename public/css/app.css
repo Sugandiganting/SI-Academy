@@ -1,38 +1,41 @@
 :root {
-    --brand: #2f7d4f;
-    --brand-dark: #1f5a37;
-    --brand-light: #e8f3ec;
+    --brand: #046531;
+    --brand-dark: #034a24;
+    --brand-leaf: #37aa32;
+    --brand-teal: #10a19a;
+    --brand-light: #e7f4ea;
     --sidebar-w: 250px;
 }
 body { background: #f4f6f5; font-size: .925rem; }
 .text-brand { color: var(--brand) !important; }
 .bg-brand { background: var(--brand) !important; color: #fff; }
 .btn-brand {
-    --bs-btn-color: #fff; --bs-btn-bg: #2f7d4f; --bs-btn-border-color: #2f7d4f;
-    --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #1f5a37; --bs-btn-hover-border-color: #1f5a37;
-    --bs-btn-active-color: #fff; --bs-btn-active-bg: #1f5a37; --bs-btn-active-border-color: #1f5a37;
-    --bs-btn-disabled-color: #fff; --bs-btn-disabled-bg: #8fb9a0; --bs-btn-disabled-border-color: #8fb9a0;
-    --bs-btn-focus-shadow-rgb: 47, 125, 79;
+    --bs-btn-color: #fff; --bs-btn-bg: #046531; --bs-btn-border-color: #046531;
+    --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #034a24; --bs-btn-hover-border-color: #034a24;
+    --bs-btn-active-color: #fff; --bs-btn-active-bg: #034a24; --bs-btn-active-border-color: #034a24;
+    --bs-btn-disabled-color: #fff; --bs-btn-disabled-bg: #7fae93; --bs-btn-disabled-border-color: #7fae93;
+    --bs-btn-focus-shadow-rgb: 4, 101, 49;
 }
 .btn-outline-brand {
-    --bs-btn-color: #2f7d4f; --bs-btn-border-color: #2f7d4f;
-    --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #2f7d4f; --bs-btn-hover-border-color: #2f7d4f;
-    --bs-btn-active-color: #fff; --bs-btn-active-bg: #2f7d4f; --bs-btn-active-border-color: #2f7d4f;
-    --bs-btn-focus-shadow-rgb: 47, 125, 79;
+    --bs-btn-color: #046531; --bs-btn-border-color: #046531;
+    --bs-btn-hover-color: #fff; --bs-btn-hover-bg: #046531; --bs-btn-hover-border-color: #046531;
+    --bs-btn-active-color: #fff; --bs-btn-active-bg: #046531; --bs-btn-active-border-color: #046531;
+    --bs-btn-focus-shadow-rgb: 4, 101, 49;
 }
 
 .sidebar {
     position: fixed; top: 0; bottom: 0; left: 0; width: var(--sidebar-w);
-    background: #173f28; color: #cfe3d6; overflow-y: auto; z-index: 1030;
+    background: linear-gradient(180deg, #06401f 0%, #0a4f2a 100%); color: #d3e9da; overflow-y: auto; z-index: 1030;
     transition: transform .2s ease;
 }
 .sidebar .brand { padding: 1rem 1.1rem; border-bottom: 1px solid rgba(255,255,255,.08); }
 .sidebar .brand .name { color: #fff; font-weight: 600; line-height: 1.15; }
-.sidebar .brand small { color: #9cc3a9; }
-.sidebar .menu-label { text-transform: uppercase; font-size: .7rem; letter-spacing: .08em; color: #86ad94; padding: .9rem 1.1rem .3rem; }
+.sidebar .brand small { color: #9fd49b; }
+.brand-logo { height: 44px; width: 44px; flex: 0 0 44px; object-fit: contain; background: #fff; border-radius: 50%; padding: 3px; box-shadow: 0 0 0 2px rgba(16,161,154,.55); }
+.sidebar .menu-label { text-transform: uppercase; font-size: .7rem; letter-spacing: .08em; color: #8cc79a; padding: .9rem 1.1rem .3rem; }
 .sidebar a.nav-link { color: #d6e8dc; padding: .45rem 1.1rem; border-left: 3px solid transparent; display: flex; gap: .6rem; align-items: center; }
 .sidebar a.nav-link:hover { background: rgba(255,255,255,.06); color: #fff; }
-.sidebar a.nav-link.active { background: rgba(255,255,255,.1); color: #fff; border-left-color: #7fd39d; font-weight: 500; }
+.sidebar a.nav-link.active { background: rgba(255,255,255,.1); color: #fff; border-left-color: #37aa32; font-weight: 500; }
 .main { margin-left: var(--sidebar-w); min-height: 100vh; }
 .topbar { background: #fff; border-bottom: 1px solid #e3e8e5; padding: .6rem 1.25rem; position: sticky; top: 0; z-index: 1020; }
 .content { padding: 1.25rem; }
@@ -53,7 +56,7 @@ body { background: #f4f6f5; font-size: .925rem; }
 .required::after { content: " *"; color: #dc3545; }
 .table-sm td, .table-sm th { padding: .35rem .5rem; }
 .sticky-actions { position: sticky; bottom: 0; background: #fff; border-top: 1px solid #e3e8e5; padding: .75rem 1rem; z-index: 5; }
-.login-bg { min-height: 100vh; background: linear-gradient(135deg, #173f28 0%, #2f7d4f 60%, #7fb88f 100%); }
+.login-bg { min-height: 100vh; background: linear-gradient(135deg, #034a24 0%, #046531 45%, #37aa32 80%, #10a19a 100%); }
 .badge-soft { font-weight: 500; }
 .ts-wrapper.form-control, .ts-wrapper.form-select { padding: 0; }
 .cursor-pointer { cursor: pointer; }

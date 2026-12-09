@@ -118,7 +118,7 @@ new Chart(document.getElementById('chartMonthly'), {
     data: {
         labels: @json(array_map(fn($m) => tgl($m.'-01', 'M Y'), $months)),
         datasets: [
-            {label: 'Pemasukan', data: @json(array_values($income['totals'])), backgroundColor: '#2f7d4f'},
+            {label: 'Pemasukan', data: @json(array_values($income['totals'])), backgroundColor: '#046531'},
             {label: 'Pengeluaran', data: @json(array_values($expense['totals'])), backgroundColor: '#e0a030'},
         ]
     },
