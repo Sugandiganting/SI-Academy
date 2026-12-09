@@ -23,6 +23,7 @@ di komputer lokal tanpa internet. Semua aset tampilan (Bootstrap, Chart.js, dll.
 | **Pengaturan** | Identitas & logo sekolah (logo Trihita Alam sudah terpasang; bisa diganti dengan unggah gambar lain), format nomor kwitansi/tagihan/pengeluaran, SMTP email, WhatsApp API, template pengingat |
 | **Pengguna & Log** | Hak akses per peran, log aktivitas setiap perubahan data |
 | **Impor Data & Backup** | Impor file Excel lama (Payment Summary + Monitoring Pemasukan), unduh backup database |
+| **Di semua daftar** | Kotak pencarian dengan tombol **Cari** & **Reset**, dan pilihan **Tampilkan 10 / 25 / 50 / 100 / 250 / 500 baris / Semua** (pilihan diingat selama login) |
 
 ### Peran pengguna
 

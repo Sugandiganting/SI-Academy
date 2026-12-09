@@ -13,6 +13,7 @@
     <div class="col-auto"><label class="form-label">Kelas</label><select name="grade" class="form-select form-select-sm">
         <option value="">Semua</option>@foreach($grades as $g)<option value="{{ $g->id }}" @selected(request('grade') == $g->id)>{{ $g->code }}</option>@endforeach</select></div>
     <div class="col-auto form-check ms-2"><input type="checkbox" class="form-check-input" name="overdue" value="1" id="od" @checked(request('overdue'))><label class="form-check-label small" for="od">Hanya yang lewat jatuh tempo</label></div>
+    @include('partials.per-page', ['paginator' => $rows])
     @include('partials.search-actions')
 </form>
 
@@ -54,6 +55,7 @@
         </table></div>
     </div>
 </form>
+@include('partials.pager', ['paginator' => $rows, 'label' => 'orang tua'])
 @if($noGuardian->isNotEmpty())
     <div class="alert alert-warning small mt-3">Siswa berikut punya tagihan tetapi belum dihubungkan ke orang tua sehingga tidak bisa diingatkan:
         {{ $noGuardian->pluck('name')->implode(', ') }}</div>

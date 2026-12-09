@@ -11,6 +11,7 @@ use App\Models\Payment;
 use App\Models\Student;
 use App\Services\ReportService;
 use App\Support\Excel;
+use App\Support\PerPage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -160,7 +161,7 @@ class ReportController extends Controller
         }
 
         return view('reports.outstanding', [
-            'students' => $students, 'byGrade' => $byGrade,
+            'students' => $students, 'page' => PerPage::paginate($students), 'byGrade' => $byGrade,
             'years' => AcademicYear::orderByDesc('start_date')->get(), 'yearId' => $yearId,
             'grades' => GradeLevel::ordered()->get(), 'fees' => FeeType::ordered()->get(),
         ]);
@@ -205,7 +206,7 @@ class ReportController extends Controller
         }
 
         return view('reports.per-student', [
-            'from' => $from, 'to' => $to, 'matrix' => $matrix, 'fees' => $usedFees,
+            'from' => $from, 'to' => $to, 'matrix' => $matrix, 'page' => PerPage::paginate($matrix), 'fees' => $usedFees,
             'grades' => GradeLevel::ordered()->get(),
         ]);
     }

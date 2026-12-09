@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Mail\ReceiptMail;
+use App\Models\BankTransaction;
 use App\Models\FeeType;
 use App\Models\Guardian;
 use App\Models\Payment;
@@ -42,7 +43,7 @@ class PaymentController extends Controller
         [$from, $to, $query] = $this->filtered($request);
 
         return view('payments.index', [
-            'payments' => (clone $query)->latest('payment_date')->latest('id')->paginate(30)->withQueryString(),
+            'payments' => (clone $query)->latest('payment_date')->latest('id')->paginate(per_page(25))->withQueryString(),
             'total' => (clone $query)->sum('amount'),
             'from' => $from, 'to' => $to,
             'methods' => PaymentMethod::ordered()->get(),
@@ -78,7 +79,7 @@ class PaymentController extends Controller
         $student = $request->filled('student_id') ? Student::with(['gradeLevel', 'guardian'])->find($request->integer('student_id')) : null;
         $guardian = $request->filled('guardian_id') ? Guardian::find($request->integer('guardian_id')) : $student?->guardian;
 
-        $bankTx = $request->filled('bank_transaction_id') ? \App\Models\BankTransaction::with('bankAccount.paymentMethods')->find($request->integer('bank_transaction_id')) : null;
+        $bankTx = $request->filled('bank_transaction_id') ? BankTransaction::with('bankAccount.paymentMethods')->find($request->integer('bank_transaction_id')) : null;
 
         return view('payments.create', [
             'bankTx' => $bankTx,
@@ -141,7 +142,7 @@ class PaymentController extends Controller
         ], $lines);
 
         if (! empty($data['bank_transaction_id'])) {
-            \App\Models\BankTransaction::whereKey($data['bank_transaction_id'])->update(['payment_id' => $payment->id]);
+            BankTransaction::whereKey($data['bank_transaction_id'])->update(['payment_id' => $payment->id]);
         }
 
         return redirect()->route('payments.show', $payment)

@@ -25,6 +25,7 @@
             @foreach(\App\Models\Student::STATUSES as $k => $v)<option value="{{ $k }}" @selected($status === $k)>{{ $v }}</option>@endforeach
         </select>
     </div>
+    @include('partials.per-page', ['paginator' => $students])
     @include('partials.search-actions')
 </form>
 <div class="card">
@@ -49,5 +50,5 @@
         </tbody>
     </table></div>
 </div>
-<div class="mt-3 d-flex align-items-center"><span class="text-muted small me-auto">Total {{ $students->total() }} siswa</span>{{ $students->links() }}</div>
+@include('partials.pager', ['paginator' => $students, 'label' => 'siswa'])
 @endsection

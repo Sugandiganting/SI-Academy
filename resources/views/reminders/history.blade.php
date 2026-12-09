@@ -1,7 +1,10 @@
 @extends('layouts.app')
 @section('title', 'Riwayat Pengingat')
 @section('content')
-<h1 class="page-title mb-3">Riwayat Pengingat</h1>
+<div class="d-flex align-items-end mb-3 gap-2 flex-wrap">
+    <h1 class="page-title mb-0 me-auto">Riwayat Pengingat</h1>
+    <form class="row g-2 align-items-end">@include('partials.per-page', ['paginator' => $reminders])</form>
+</div>
 <div class="card"><div class="table-responsive"><table class="table table-sm mb-0">
     <thead><tr><th>Waktu</th><th>Orang Tua</th><th>Kanal</th><th>Tujuan</th><th class="money">Nominal</th><th>Status</th><th>Oleh</th></tr></thead>
     <tbody>
@@ -22,5 +25,5 @@
     @endforelse
     </tbody>
 </table></div></div>
-<div class="mt-3">{{ $reminders->links() }}</div>
+@include('partials.pager', ['paginator' => $reminders, 'label' => 'riwayat'])
 @endsection

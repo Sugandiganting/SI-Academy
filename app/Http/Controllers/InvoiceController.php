@@ -33,7 +33,7 @@ class InvoiceController extends Controller
             ->selectRaw('COALESCE(SUM(total_amount),0) as total, COALESCE(SUM(paid_amount),0) as paid')->first();
 
         return view('invoices.index', [
-            'invoices' => $query->latest('issue_date')->latest('id')->paginate(30)->withQueryString(),
+            'invoices' => $query->latest('issue_date')->latest('id')->paginate(per_page(25))->withQueryString(),
             'totals' => $totals,
             'years' => AcademicYear::orderByDesc('start_date')->get(),
             'grades' => GradeLevel::ordered()->get(),

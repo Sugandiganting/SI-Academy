@@ -8,6 +8,7 @@
     <div class="col-auto"><select name="type" class="form-select form-select-sm"><option value="">Semua data</option>
         @foreach($types as $t)<option @selected(request('type') === $t)>{{ $t }}</option>@endforeach</select></div>
     <div class="col-md-3">@include('partials.search-input', ['placeholder' => 'Cari keterangan...'])</div>
+    @include('partials.per-page', ['paginator' => $logs])
     @include('partials.search-actions')
 </form>
 <div class="card"><div class="table-responsive"><table class="table table-sm mb-0 small">
@@ -33,5 +34,5 @@
     @endforelse
     </tbody>
 </table></div></div>
-<div class="mt-3">{{ $logs->links() }}</div>
+@include('partials.pager', ['paginator' => $logs, 'label' => 'catatan'])
 @endsection

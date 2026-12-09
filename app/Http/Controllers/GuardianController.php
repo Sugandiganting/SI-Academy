@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Guardian;
 use App\Models\Invoice;
+use App\Models\Payment;
 use Illuminate\Http\Request;
 
 class GuardianController extends Controller
@@ -19,7 +20,7 @@ class GuardianController extends Controller
                 }
                 $w->orWhereHas('students', fn ($s) => $s->where('name', 'like', "%{$term}%")->orWhere('nickname', 'like', "%{$term}%"));
             }))
-            ->orderBy('name')->paginate(25)->withQueryString();
+            ->orderBy('name')->paginate(per_page(25))->withQueryString();
 
         return view('guardians.index', compact('guardians'));
     }
@@ -45,7 +46,7 @@ class GuardianController extends Controller
         $guardian->load(['students.gradeLevel', 'reminders' => fn ($q) => $q->latest()->limit(10)]);
         $invoices = Invoice::with(['student', 'installments'])->whereIn('student_id', $guardian->students->pluck('id'))
             ->whereNull('voided_at')->latest('issue_date')->get();
-        $payments = \App\Models\Payment::with('method')
+        $payments = Payment::with('method')
             ->where(fn ($q) => $q->where('guardian_id', $guardian->id)
                 ->orWhereIn('student_id', $guardian->students->pluck('id'))
                 ->orWhereHas('lines', fn ($l) => $l->whereIn('student_id', $guardian->students->pluck('id'))))

@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Setting;
+use App\Support\PerPage;
 use Illuminate\Support\Carbon;
 
 if (! function_exists('rupiah')) {
@@ -102,3 +103,10 @@ if (! function_exists('school_logo')) {
     }
 }
 
+if (! function_exists('per_page')) {
+    /** Jumlah data per halaman sesuai pilihan pengguna ("semua" = seluruh data). */
+    function per_page(int|string $default = 25): int
+    {
+        return PerPage::resolve($default);
+    }
+}

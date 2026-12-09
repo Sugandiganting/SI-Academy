@@ -8,6 +8,7 @@ use App\Models\Invoice;
 use App\Models\Reminder;
 use App\Models\Setting;
 use App\Services\ReminderService;
+use App\Support\PerPage;
 use Illuminate\Http\Request;
 
 class ReminderController extends Controller
@@ -39,7 +40,7 @@ class ReminderController extends Controller
             ->sortByDesc('outstanding')->values();
 
         return view('reminders.index', [
-            'rows' => $rows,
+            'rows' => PerPage::paginate($rows),
             'noGuardian' => $noGuardian,
             'grades' => GradeLevel::ordered()->get(),
             'waApi' => Setting::get('wa_driver') === 'api' && Setting::get('wa_api_token'),
@@ -96,7 +97,7 @@ class ReminderController extends Controller
     public function history()
     {
         return view('reminders.history', [
-            'reminders' => Reminder::with(['guardian', 'sender'])->latest()->paginate(50),
+            'reminders' => Reminder::with(['guardian', 'sender'])->latest()->paginate(per_page(50))->withQueryString(),
         ]);
     }
 }

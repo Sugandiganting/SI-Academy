@@ -9,6 +9,7 @@ use App\Models\ExpenseCategory;
 use App\Models\Payment;
 use App\Services\NumberGenerator;
 use App\Support\Excel;
+use App\Support\PerPage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -38,9 +39,16 @@ class BankTransactionController extends Controller
                 ->when($request->input('match') === 'belum', fn ($q) => $q->whereNull('payment_id')->whereNull('expense_id')->whereNull('match_note'))
                 ->when($request->input('match') === 'sudah', fn ($q) => $q->where(fn ($w) => $w->whereNotNull('payment_id')->orWhereNotNull('expense_id')->orWhereNotNull('match_note')))
                 ->orderBy('transaction_date')->orderBy('id')->get();
+            // Saldo berjalan dihitung dari seluruh mutasi periode, sebelum dipecah per halaman
+            $bal = $opening;
+            foreach ($rows as $t) {
+                $bal += $t->amount_in - $t->amount_out;
+                $t->running_balance = $bal;
+            }
         }
+        $page = PerPage::paginate($rows, 'semua');
 
-        return view('bank.index', compact('accounts', 'account', 'from', 'to', 'rows', 'opening'));
+        return view('bank.index', compact('accounts', 'account', 'from', 'to', 'rows', 'page', 'opening'));
     }
 
     public function store(Request $request)

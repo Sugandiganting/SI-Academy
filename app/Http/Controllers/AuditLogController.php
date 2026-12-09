@@ -14,7 +14,7 @@ class AuditLogController extends Controller
             ->when($request->filled('user'), fn ($q) => $q->where('user_id', $request->integer('user')))
             ->when($request->filled('type'), fn ($q) => $q->where('auditable_type', $request->input('type')))
             ->when($request->filled('q'), fn ($q) => $q->where('description', 'like', '%'.$request->input('q').'%'))
-            ->latest('id')->paginate(50)->withQueryString();
+            ->latest('id')->paginate(per_page(50))->withQueryString();
 
         return view('audit.index', [
             'logs' => $logs,

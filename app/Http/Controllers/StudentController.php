@@ -29,7 +29,7 @@ class StudentController extends Controller
     public function index(Request $request)
     {
         return view('students.index', [
-            'students' => $this->filtered($request)->paginate(50)->withQueryString(),
+            'students' => $this->filtered($request)->paginate(per_page(50))->withQueryString(),
             'grades' => GradeLevel::ordered()->get(),
             'status' => $request->input('status', 'aktif'),
         ]);

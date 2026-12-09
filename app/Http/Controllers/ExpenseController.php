@@ -8,6 +8,7 @@ use App\Models\PaymentMethod;
 use App\Services\NumberGenerator;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 
 class ExpenseController extends Controller
 {
@@ -23,7 +24,7 @@ class ExpenseController extends Controller
             ->when($request->input('show') !== 'batal', fn ($q) => $q->whereNull('voided_at'), fn ($q) => $q->whereNotNull('voided_at'));
 
         return view('expenses.index', [
-            'expenses' => (clone $query)->latest('expense_date')->latest('id')->paginate(30)->withQueryString(),
+            'expenses' => (clone $query)->latest('expense_date')->latest('id')->paginate(per_page(25))->withQueryString(),
             'total' => (clone $query)->sum('amount'),
             'from' => $from, 'to' => $to,
             'categories' => ExpenseCategory::orderBy('name')->get(),
@@ -106,7 +107,7 @@ class ExpenseController extends Controller
         ], [], ['payee' => 'dibayar kepada', 'attachment' => 'lampiran']);
         $data['amount'] = parse_money($data['amount']);
         if ($data['amount'] <= 0) {
-            throw \Illuminate\Validation\ValidationException::withMessages(['amount' => 'Jumlah pengeluaran harus lebih dari 0.']);
+            throw ValidationException::withMessages(['amount' => 'Jumlah pengeluaran harus lebih dari 0.']);
         }
         unset($data['attachment']);
 

@@ -22,6 +22,7 @@
     <div class="col-auto"><label class="form-label">Tampilkan</label><select name="show" class="form-select form-select-sm">
         <option value="">Sah</option><option value="batal" @selected(request('show') === 'batal')>Dibatalkan</option>
     </select></div>
+    @include('partials.per-page', ['paginator' => $payments])
     @include('partials.search-actions')
 </form>
 <div class="card">
@@ -44,5 +45,5 @@
         </tbody>
     </table></div>
 </div>
-<div class="mt-3">{{ $payments->links() }}</div>
+@include('partials.pager', ['paginator' => $payments, 'label' => 'pembayaran'])
 @endsection

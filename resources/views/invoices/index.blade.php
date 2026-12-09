@@ -30,6 +30,7 @@
         @foreach($fees as $f)<option value="{{ $f->id }}" @selected(request('fee') == $f->id)>{{ $f->name }}</option>@endforeach
     </select></div>
     <div class="col-auto form-check ms-2"><input type="checkbox" class="form-check-input" name="overdue" value="1" id="od" @checked(request('overdue'))><label for="od" class="form-check-label small">Lewat jatuh tempo</label></div>
+    @include('partials.per-page', ['paginator' => $invoices])
     @include('partials.search-actions')
 </form>
 <div class="row g-2 mb-3">
@@ -60,5 +61,5 @@
         </tbody>
     </table></div>
 </div>
-<div class="mt-3">{{ $invoices->links() }}</div>
+@include('partials.pager', ['paginator' => $invoices, 'label' => 'tagihan'])
 @endsection

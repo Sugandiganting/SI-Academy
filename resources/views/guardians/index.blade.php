@@ -5,8 +5,9 @@
     <h1 class="page-title">Orang Tua / Wali</h1>
     @can('master')<a href="{{ route('guardians.create') }}" class="btn btn-brand btn-sm ms-auto"><i class="bi bi-plus-lg"></i> Tambah</a>@endcan
 </div>
-<form class="row g-2 mb-3">
+<form class="row g-2 mb-3 align-items-end">
     <div class="col-md-4">@include('partials.search-input', ['placeholder' => 'Cari nama, telepon, email, atau nama anak...'])</div>
+    @include('partials.per-page', ['paginator' => $guardians])
     @include('partials.search-actions')
 </form>
 <div class="card">
@@ -33,5 +34,5 @@
         </tbody>
     </table></div>
 </div>
-<div class="mt-3">{{ $guardians->links() }}</div>
+@include('partials.pager', ['paginator' => $guardians, 'label' => 'keluarga'])
 @endsection

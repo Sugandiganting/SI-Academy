@@ -31,6 +31,7 @@
         <option value="belum" @selected(request('match') === 'belum')>Belum dicocokkan</option>
         <option value="sudah" @selected(request('match') === 'sudah')>Sudah dicocokkan</option>
     </select></div>
+    @include('partials.per-page', ['paginator' => $page])
     @include('partials.search-actions', ['keep' => ['account' => $account->id]])
 </form>
 @php $in = $rows->sum('amount_in'); @endphp
@@ -45,15 +46,13 @@
     <div class="table-responsive"><table class="table table-sm table-hover mb-0">
         <thead><tr><th>Tanggal</th><th>Keterangan</th><th class="money">Dana Masuk</th><th class="money">Dana Keluar</th><th class="money">Saldo</th><th>Pencocokan</th><th></th></tr></thead>
         <tbody>
-        @php $bal = $opening; @endphp
-        @forelse($rows as $t)
-            @php $bal += $t->amount_in - $t->amount_out; @endphp
+        @forelse($page as $t)
             <tr>
                 <td class="text-nowrap">{{ tgl($t->transaction_date) }}</td>
                 <td class="small">{{ $t->description }} @if($t->source === 'import')<span class="badge text-bg-light border">impor</span>@endif</td>
                 <td class="money text-success">{{ $t->amount_in ? rupiah($t->amount_in, false) : '' }}</td>
                 <td class="money text-danger">{{ $t->amount_out ? rupiah($t->amount_out, false) : '' }}</td>
-                <td class="money">{{ rupiah($bal, false) }}</td>
+                <td class="money">{{ rupiah($t->running_balance, false) }}</td>
                 <td class="small">
                     @if($t->payment)<a href="{{ route('payments.show', $t->payment) }}" class="badge text-bg-success text-decoration-none">{{ $t->payment->receipt_no }}</a>
                     @elseif($t->expense)<span class="badge text-bg-warning">{{ $t->expense->number }}</span> {{ \Illuminate\Support\Str::limit($t->expense->description, 25) }}
@@ -79,6 +78,7 @@
         </tbody>
     </table></div>
 </div>
+@include('partials.pager', ['paginator' => $page, 'label' => 'mutasi'])
 
 <div class="modal fade" id="addTx" tabindex="-1"><div class="modal-dialog">
     <form method="post" action="{{ route('bank.store') }}" class="modal-content">@csrf

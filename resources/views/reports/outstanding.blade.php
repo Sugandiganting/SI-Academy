@@ -10,6 +10,7 @@
     <div class="col-auto"><label class="form-label">Jenis Biaya</label><select name="fee" class="form-select form-select-sm">
         <option value="">Semua</option>@foreach($fees as $f)<option value="{{ $f->id }}" @selected(request('fee') == $f->id)>{{ $f->name }}</option>@endforeach</select></div>
     <div class="col-auto form-check ms-2"><input type="checkbox" class="form-check-input" name="overdue" value="1" id="od" @checked(request('overdue'))><label class="form-check-label small" for="od">Hanya yang lewat jatuh tempo</label></div>
+    @include('partials.per-page', ['paginator' => $page])
     @include('partials.search-actions')
 </form>
 <div class="row g-3 mb-3">
@@ -24,7 +25,7 @@
     <div class="table-responsive"><table class="table table-sm table-hover mb-0">
         <thead><tr><th>Siswa</th><th>Kelas</th><th>Orang Tua</th><th>Telepon</th><th class="money">Total</th><th class="money">Dibayar</th><th class="money">Sisa</th><th class="money">Lewat Tempo</th><th>Jatuh Tempo Berikut</th></tr></thead>
         <tbody>
-        @forelse($students as $r)
+        @forelse($page as $r)
             <tr>
                 <td><a href="{{ route('students.show', $r->student) }}">{{ $r->student->name }}</a></td>
                 <td>{{ $r->student->gradeLevel?->code }}</td>
@@ -42,4 +43,5 @@
         </tbody>
     </table></div>
 </div>
+@include('partials.pager', ['paginator' => $page, 'label' => 'siswa'])
 @endsection
