@@ -27,7 +27,14 @@ class Student extends Model
 
     protected $guarded = [];
 
+    public const RELIGIONS = ['Islam', 'Kristen', 'Katolik', 'Hindu', 'Buddha', 'Konghucu', 'Lainnya'];
+
     protected $casts = [
+        'child_number' => 'integer',
+        'siblings_count' => 'integer',
+        'height_cm' => 'float',
+        'weight_kg' => 'float',
+        'head_circumference_cm' => 'float',
         'birth_date' => 'date',
         'status_date' => 'date',
         'enrolled_at' => 'date',
@@ -72,7 +79,8 @@ class Student extends Model
         return $q->where(function ($w) use ($term) {
             $w->where('students.name', 'like', "%{$term}%")
                 ->orWhere('students.nickname', 'like', "%{$term}%")
-                ->orWhere('students.nis', 'like', "%{$term}%");
+                ->orWhere('students.nis', 'like', "%{$term}%")
+                ->orWhere('students.nik', 'like', "%{$term}%");
         });
     }
 

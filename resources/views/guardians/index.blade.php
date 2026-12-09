@@ -11,14 +11,20 @@
 </form>
 <div class="card">
     <div class="table-responsive"><table class="table table-hover mb-0">
-        <thead><tr><th>Nama</th><th>Hubungan</th><th>Telepon</th><th>Email</th><th>Anak</th></tr></thead>
+        <thead><tr><th>Ayah</th><th>Ibu</th><th>WA Tagihan</th><th>Email</th><th>Anak</th></tr></thead>
         <tbody>
         @forelse($guardians as $g)
             <tr>
-                <td><a href="{{ route('guardians.show', $g) }}" class="fw-medium">{{ $g->name }}</a></td>
-                <td>{{ $g->relation ?? '-' }}</td>
+                @if($g->father_name || $g->mother_name)
+                    <td><a href="{{ route('guardians.show', $g) }}" class="fw-medium">{{ $g->father_name ?? '-' }}</a>
+                        @if($g->father_phone)<div class="small text-muted">{{ $g->father_phone }}</div>@endif</td>
+                    <td><a href="{{ route('guardians.show', $g) }}" class="fw-medium">{{ $g->mother_name ?? '-' }}</a>
+                        @if($g->mother_phone)<div class="small text-muted">{{ $g->mother_phone }}</div>@endif</td>
+                @else
+                    <td colspan="2"><a href="{{ route('guardians.show', $g) }}" class="fw-medium">{{ $g->name }}</a> <span class="small text-muted">{{ $g->relation }}</span></td>
+                @endif
                 <td>{{ $g->phone ?? '-' }}</td>
-                <td>{{ $g->email ?? '-' }}</td>
+                <td class="small">{!! collect($g->contactEmails())->map(fn ($e) => e($e))->implode('<br>') ?: '-' !!}</td>
                 <td>@foreach($g->students as $s)<span class="badge text-bg-light border">{{ $s->nickname ?: $s->name }} {{ $s->gradeLevel?->code }}</span> @endforeach</td>
             </tr>
         @empty

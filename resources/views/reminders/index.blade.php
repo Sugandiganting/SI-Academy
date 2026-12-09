@@ -35,7 +35,7 @@
                     <td><a href="{{ route('guardians.show', $r->guardian) }}">{{ $r->guardian->name }}</a></td>
                     <td class="small">{{ $r->students->map(fn($s) => $s->name.' ('.$s->gradeLevel?->code.')')->implode(', ') }}</td>
                     <td>{{ $r->guardian->phone ?? '-' }}</td>
-                    <td class="small">{{ $r->guardian->email ?? '-' }}</td>
+                    <td class="small">{!! collect($r->guardian->contactEmails())->map(fn ($e) => e($e))->implode('<br>') ?: '-' !!}</td>
                     <td class="money">{{ rupiah($r->outstanding, false) }}</td>
                     <td class="money text-danger">{{ $r->overdue ? rupiah($r->overdue, false) : '-' }}</td>
                     <td class="small">{{ $r->last ? tgl($r->last->created_at, 'd M Y').' · '.$r->last->channel : '-' }}</td>

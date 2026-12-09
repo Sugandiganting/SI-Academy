@@ -36,19 +36,38 @@
                 <dt class="col-5">Jenis Kelamin</dt><dd class="col-7">{{ ['L' => 'Laki-laki', 'P' => 'Perempuan'][$student->gender] ?? '-' }}</dd>
                 <dt class="col-5">Tempat, Tgl Lahir</dt><dd class="col-7">{{ $student->birth_place ?? '-' }}, {{ tgl($student->birth_date) }}</dd>
                 <dt class="col-5">Umur</dt><dd class="col-7">{{ $student->age ?? '-' }}</dd>
-                <dt class="col-5">Nama Ayah</dt><dd class="col-7">{{ $student->father_name ?? '-' }}</dd>
-                <dt class="col-5">Nama Ibu</dt><dd class="col-7">{{ $student->mother_name ?? '-' }}</dd>
+                <dt class="col-5">NIK</dt><dd class="col-7">{{ $student->nik ?? '-' }}</dd>
+                <dt class="col-5">Kewarganegaraan</dt><dd class="col-7">{{ $student->nationality ?? '-' }}</dd>
+                <dt class="col-5">Agama</dt><dd class="col-7">{{ $student->religion ?? '-' }}</dd>
+                <dt class="col-5">Anak ke- / Saudara</dt><dd class="col-7">{{ $student->child_number ?? '-' }} / {{ $student->siblings_count ?? '-' }}</dd>
                 <dt class="col-5">Tanggal Masuk</dt><dd class="col-7">{{ tgl($student->enrolled_at) }}</dd>
                 <dt class="col-5">Alamat</dt><dd class="col-7">{{ $student->address ?? '-' }}</dd>
                 @if($student->status_note)<dt class="col-5">Ket. Status</dt><dd class="col-7">{{ $student->status_note }}</dd>@endif
                 <dt class="col-5">Catatan</dt><dd class="col-7">{{ $student->notes ?? '-' }}</dd>
             </dl>
         </div></div>
+        <div class="card mb-3"><div class="card-header">Kesehatan & Kontak Darurat</div><div class="card-body">
+            <dl class="row small mb-0">
+                <dt class="col-5">Alergi / Kesehatan</dt><dd class="col-7" style="white-space:pre-line">{{ $student->allergies ?? '-' }}</dd>
+                <dt class="col-5">Tinggi / Berat</dt><dd class="col-7">{{ $student->height_cm ? $student->height_cm.' cm' : '-' }} / {{ $student->weight_kg ? $student->weight_kg.' kg' : '-' }}</dd>
+                <dt class="col-5">Lingkar Kepala</dt><dd class="col-7">{{ $student->head_circumference_cm ? $student->head_circumference_cm.' cm' : '-' }}</dd>
+                <dt class="col-5">Kontak Darurat</dt><dd class="col-7">{{ $student->emergency_contact ?? '-' }}{{ $student->emergency_relation ? ' ('.$student->emergency_relation.')' : '' }}</dd>
+            </dl>
+        </div></div>
         <div class="card mb-3"><div class="card-header">Orang Tua / Penanggung Tagihan</div><div class="card-body small">
             @if($student->guardian)
-                <a href="{{ route('guardians.show', $student->guardian) }}" class="fw-semibold">{{ $student->guardian->name }}</a>
-                <div><i class="bi bi-telephone"></i> {{ $student->guardian->phone ?? '-' }}</div>
-                <div><i class="bi bi-envelope"></i> {{ $student->guardian->email ?? '-' }}</div>
+                @php $gd = $student->guardian; @endphp
+                @foreach(['father' => 'Ayah', 'mother' => 'Ibu'] as $p => $label)
+                    @if($gd->{$p.'_name'})
+                        <div class="mb-2"><span class="text-muted">{{ $label }}:</span> <strong>{{ $gd->{$p.'_name'} }}</strong>
+                            @if($gd->{$p.'_phone'})<div><i class="bi bi-telephone"></i> {{ $gd->{$p.'_phone'} }}</div>@endif
+                            @if($gd->{$p.'_email'})<div><i class="bi bi-envelope"></i> {{ $gd->{$p.'_email'} }}</div>@endif
+                            @if($gd->{$p.'_occupation'})<div><i class="bi bi-briefcase"></i> {{ $gd->{$p.'_occupation'} }}</div>@endif
+                        </div>
+                    @endif
+                @endforeach
+                <div class="border-top pt-2">Kontak tagihan: <a href="{{ route('guardians.show', $gd) }}" class="fw-semibold">{{ $gd->name }}</a>
+                    <div><i class="bi bi-telephone"></i> {{ $gd->phone ?? '-' }} · <i class="bi bi-envelope"></i> {{ $gd->email ?? '-' }}</div></div>
                 @if($student->guardian->students->count() > 1)
                     <div class="mt-2 text-muted">Saudara: {{ $student->guardian->students->where('id', '!=', $student->id)->pluck('name')->implode(', ') }}</div>
                 @endif

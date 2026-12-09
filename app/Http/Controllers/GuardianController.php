@@ -13,9 +13,12 @@ class GuardianController extends Controller
         $term = $request->input('q');
         $guardians = Guardian::withCount('students')
             ->with('students.gradeLevel')
-            ->when($term, fn ($q) => $q->where(fn ($w) => $w->where('name', 'like', "%{$term}%")
-                ->orWhere('phone', 'like', "%{$term}%")->orWhere('email', 'like', "%{$term}%")
-                ->orWhereHas('students', fn ($s) => $s->where('name', 'like', "%{$term}%"))))
+            ->when($term, fn ($q) => $q->where(function ($w) use ($term) {
+                foreach (['name', 'phone', 'phone2', 'email', 'father_name', 'father_phone', 'father_email', 'mother_name', 'mother_phone', 'mother_email'] as $col) {
+                    $w->orWhere($col, 'like', "%{$term}%");
+                }
+                $w->orWhereHas('students', fn ($s) => $s->where('name', 'like', "%{$term}%")->orWhere('nickname', 'like', "%{$term}%"));
+            }))
             ->orderBy('name')->paginate(25)->withQueryString();
 
         return view('guardians.index', compact('guardians'));
@@ -75,7 +78,20 @@ class GuardianController extends Controller
 
     protected function validated(Request $request): array
     {
-        return $request->validate([
+        $parent = [];
+        foreach (['father', 'mother'] as $p) {
+            $parent += [
+                "{$p}_name" => ['nullable', 'string', 'max:255'],
+                "{$p}_phone" => ['nullable', 'string', 'max:30'],
+                "{$p}_email" => ['nullable', 'email', 'max:255'],
+                "{$p}_occupation" => ['nullable', 'string', 'max:255'],
+                "{$p}_nik" => ['nullable', 'string', 'max:30'],
+                "{$p}_education" => ['nullable', 'string', 'max:30'],
+                "{$p}_birth_year" => ['nullable', 'integer', 'min:1900', 'max:'.now()->year],
+            ];
+        }
+
+        return $request->validate($parent + [
             'name' => ['required', 'string', 'max:255'],
             'relation' => ['nullable', 'string', 'max:30'],
             'phone' => ['nullable', 'string', 'max:30'],
@@ -84,6 +100,9 @@ class GuardianController extends Controller
             'occupation' => ['nullable', 'string', 'max:255'],
             'address' => ['nullable', 'string'],
             'notes' => ['nullable', 'string'],
+        ], [], [
+            'name' => 'nama kontak tagihan', 'father_email' => 'email ayah', 'mother_email' => 'email ibu',
+            'father_birth_year' => 'tahun lahir ayah', 'mother_birth_year' => 'tahun lahir ibu',
         ]);
     }
 }

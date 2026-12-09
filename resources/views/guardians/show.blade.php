@@ -17,15 +17,28 @@
 <div class="row g-3">
     <div class="col-lg-4">
         <div class="card mb-3"><div class="card-body">
+            <div class="fw-semibold small mb-1"><i class="bi bi-receipt"></i> Kontak Penagihan</div>
             <dl class="row mb-0 small">
                 <dt class="col-5">Hubungan</dt><dd class="col-7">{{ $guardian->relation ?? '-' }}</dd>
-                <dt class="col-5">Telepon</dt><dd class="col-7">{{ $guardian->phone ?? '-' }} {{ $guardian->phone2 ? ' / '.$guardian->phone2 : '' }}</dd>
-                <dt class="col-5">Email</dt><dd class="col-7">{{ $guardian->email ?? '-' }}</dd>
-                <dt class="col-5">Pekerjaan</dt><dd class="col-7">{{ $guardian->occupation ?? '-' }}</dd>
+                <dt class="col-5">WA / Telepon</dt><dd class="col-7">{{ $guardian->phone ?? '-' }} {{ $guardian->phone2 ? ' / '.$guardian->phone2 : '' }}</dd>
+                <dt class="col-5">Email</dt><dd class="col-7">{!! collect($guardian->contactEmails())->map(fn ($e) => e($e))->implode('<br>') ?: '-' !!}</dd>
                 <dt class="col-5">Alamat</dt><dd class="col-7">{{ $guardian->address ?? '-' }}</dd>
                 <dt class="col-5">Catatan</dt><dd class="col-7">{{ $guardian->notes ?? '-' }}</dd>
             </dl>
         </div></div>
+        @foreach(['father' => 'Ayah', 'mother' => 'Ibu'] as $p => $label)
+            <div class="card mb-3"><div class="card-header"><i class="bi bi-person"></i> {{ $label }}</div><div class="card-body">
+                @if($guardian->{$p.'_name'})
+                    <dl class="row mb-0 small">
+                        @foreach(\App\Models\Guardian::PARENT_FIELDS as $f => $fl)
+                            <dt class="col-5">{{ $fl }}</dt><dd class="col-7">{{ $guardian->{$p.'_'.$f} ?? '-' }}</dd>
+                        @endforeach
+                    </dl>
+                @else
+                    <span class="small text-muted">Belum diisi.</span>
+                @endif
+            </div></div>
+        @endforeach
         <div class="card mb-3">
             <div class="card-header d-flex">Anak
                 @can('master')<a href="{{ route('students.create', ['guardian_id' => $guardian->id]) }}" class="ms-auto small">+ Tambah anak</a>@endcan

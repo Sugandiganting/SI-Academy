@@ -116,8 +116,15 @@ class Excel
         }
         $map = ['jan' => 1, 'feb' => 2, 'mar' => 3, 'apr' => 4, 'mei' => 5, 'may' => 5, 'jun' => 6, 'jul' => 7,
             'agu' => 8, 'agt' => 8, 'aug' => 8, 'sep' => 9, 'okt' => 10, 'oct' => 10, 'nov' => 11, 'des' => 12, 'dec' => 12];
-        if (preg_match('/^(\d{1,2})\s+([a-z]{3})[a-z]*\s+(\d{4})/i', $s, $m) && isset($map[strtolower($m[2])])) {
-            return sprintf('%04d-%02d-%02d', $m[3], $map[strtolower($m[2])], $m[1]);
+        // "11 Juni 2022", "10-Mei-2021", "27-Sept-2018", "17-Mar-19"
+        if (preg_match('/^(\d{1,2})[\s\-\/.]+([a-z]{3})[a-z]*[\s\-\/.]+(\d{4}|\d{2})\b/i', $s, $m) && isset($map[strtolower($m[2])])) {
+            $y = (int) $m[3];
+            if (strlen($m[3]) === 2) {
+                $y += $y <= (int) date('y') ? 2000 : 1900;
+            }
+            $mo = $map[strtolower($m[2])];
+
+            return checkdate($mo, (int) $m[1], $y) ? sprintf('%04d-%02d-%02d', $y, $mo, $m[1]) : null;
         }
         try {
             return \Illuminate\Support\Carbon::parse($s)->format('Y-m-d');

@@ -32,6 +32,8 @@ class LookupController extends Controller
         return Guardian::with('students')
             ->when($term, fn ($w) => $w->where('name', 'like', "%{$term}%")
                 ->orWhere('phone', 'like', "%{$term}%")
+                ->orWhere('father_name', 'like', "%{$term}%")
+                ->orWhere('mother_name', 'like', "%{$term}%")
                 ->orWhereHas('students', fn ($s) => $s->where('name', 'like', "%{$term}%")))
             ->orderBy('name')->limit(50)->get()
             ->map(fn ($g) => [

@@ -10,7 +10,9 @@
             <div class="card mb-3"><div class="card-header">Identitas Siswa</div><div class="card-body row g-3">
                 <div class="col-md-4"><label class="form-label">NIS</label>
                     <input name="nis" class="form-control" value="{{ old('nis', $student->nis) }}"></div>
-                <div class="col-md-8"><label class="form-label required">Nama Lengkap</label>
+                <div class="col-md-8"><label class="form-label">NIK</label>
+                    <input name="nik" class="form-control" value="{{ old('nik', $student->nik) }}" inputmode="numeric"></div>
+                <div class="col-md-12"><label class="form-label required">Nama Lengkap</label>
                     <input name="name" class="form-control" value="{{ old('name', $student->name) }}" required></div>
                 <div class="col-md-4"><label class="form-label">Nama Panggilan</label>
                     <input name="nickname" class="form-control" value="{{ old('nickname', $student->nickname) }}"></div>
@@ -32,16 +34,34 @@
                     <input type="date" name="birth_date" class="form-control" x-model="d">
                     <div class="form-text" x-show="d" x-text="(() => { if(!d) return ''; const b = new Date(d), n = new Date(); let y = n.getFullYear()-b.getFullYear(), m = n.getMonth()-b.getMonth(); if (n.getDate() < b.getDate()) m--; if (m < 0) { y--; m += 12; } return 'Umur: ' + y + ' tahun ' + m + ' bulan'; })()"></div>
                 </div>
-                <div class="col-md-6"><label class="form-label">Nama Ayah</label>
-                    <input name="father_name" class="form-control" value="{{ old('father_name', $student->father_name) }}"></div>
-                <div class="col-md-6"><label class="form-label">Nama Ibu</label>
-                    <input name="mother_name" class="form-control" value="{{ old('mother_name', $student->mother_name) }}"></div>
+                <div class="col-md-4"><label class="form-label">Kewarganegaraan</label>
+                    <input name="nationality" class="form-control" value="{{ old('nationality', $student->nationality) }}" list="dl-nationality"></div>
+                <div class="col-md-4"><label class="form-label">Agama</label>
+                    <input name="religion" class="form-control" value="{{ old('religion', $student->religion) }}" list="dl-religion"></div>
+                <div class="col-md-2"><label class="form-label">Anak ke-</label>
+                    <input type="number" min="1" name="child_number" class="form-control" value="{{ old('child_number', $student->child_number) }}"></div>
+                <div class="col-md-2"><label class="form-label">Jml Saudara</label>
+                    <input type="number" min="0" name="siblings_count" class="form-control" value="{{ old('siblings_count', $student->siblings_count) }}"></div>
                 <div class="col-md-6"><label class="form-label">Tanggal Masuk</label>
                     <input type="date" name="enrolled_at" class="form-control" value="{{ old('enrolled_at', $student->enrolled_at?->format('Y-m-d')) }}"></div>
                 <div class="col-12"><label class="form-label">Alamat</label>
                     <textarea name="address" rows="2" class="form-control">{{ old('address', $student->address) }}</textarea></div>
                 <div class="col-12"><label class="form-label">Catatan</label>
                     <textarea name="notes" rows="2" class="form-control">{{ old('notes', $student->notes) }}</textarea></div>
+            </div></div>
+            <div class="card mb-3"><div class="card-header">Kesehatan & Kontak Darurat</div><div class="card-body row g-3">
+                <div class="col-12"><label class="form-label">Alergi / Catatan Kesehatan</label>
+                    <textarea name="allergies" rows="2" class="form-control" placeholder="mis. alergi kacang, vegetarian">{{ old('allergies', $student->allergies) }}</textarea></div>
+                <div class="col-md-4"><label class="form-label">Tinggi (cm)</label>
+                    <input type="number" step="0.1" min="0" name="height_cm" class="form-control" value="{{ old('height_cm', $student->height_cm) }}"></div>
+                <div class="col-md-4"><label class="form-label">Berat (kg)</label>
+                    <input type="number" step="0.01" min="0" name="weight_kg" class="form-control" value="{{ old('weight_kg', $student->weight_kg) }}"></div>
+                <div class="col-md-4"><label class="form-label">Lingkar Kepala (cm)</label>
+                    <input type="number" step="0.1" min="0" name="head_circumference_cm" class="form-control" value="{{ old('head_circumference_cm', $student->head_circumference_cm) }}"></div>
+                <div class="col-md-8"><label class="form-label">Kontak Darurat (nama / no. telepon)</label>
+                    <input name="emergency_contact" class="form-control" value="{{ old('emergency_contact', $student->emergency_contact) }}"></div>
+                <div class="col-md-4"><label class="form-label">Hubungan</label>
+                    <input name="emergency_relation" class="form-control" value="{{ old('emergency_relation', $student->emergency_relation) }}" placeholder="mis. Nenek, Paman"></div>
             </div></div>
         </div>
         <div class="col-lg-5">
@@ -59,11 +79,13 @@
                     <div class="form-text">Saudara kandung cukup memakai orang tua yang sama, sehingga tagihan bisa digabung.</div>
                 </div>
                 <div x-show="mode === 'new'" x-cloak class="row g-2">
-                    <div class="col-12"><label class="form-label">Nama Orang Tua</label><input name="new_guardian_name" class="form-control" value="{{ old('new_guardian_name') }}"></div>
-                    <div class="col-6"><label class="form-label">Hubungan</label>
-                        <select name="new_guardian_relation" class="form-select"><option>Ayah</option><option>Ibu</option><option>Wali</option></select></div>
-                    <div class="col-6"><label class="form-label">No. HP / WA</label><input name="new_guardian_phone" class="form-control" value="{{ old('new_guardian_phone') }}"></div>
-                    <div class="col-12"><label class="form-label">Email</label><input type="email" name="new_guardian_email" class="form-control" value="{{ old('new_guardian_email') }}"></div>
+                    @foreach(['father' => 'Ayah', 'mother' => 'Ibu'] as $p => $label)
+                        <div class="col-12 fw-semibold small mt-2">{{ $label }}</div>
+                        <div class="col-12"><input name="new_{{ $p }}_name" class="form-control form-control-sm" placeholder="Nama {{ $label }}" value="{{ old('new_'.$p.'_name') }}"></div>
+                        <div class="col-6"><input name="new_{{ $p }}_phone" class="form-control form-control-sm" placeholder="No. HP / WA {{ $label }}" value="{{ old('new_'.$p.'_phone') }}"></div>
+                        <div class="col-6"><input type="email" name="new_{{ $p }}_email" class="form-control form-control-sm" placeholder="Email {{ $label }}" value="{{ old('new_'.$p.'_email') }}"></div>
+                    @endforeach
+                    <div class="col-12 form-text">Data lengkap (pekerjaan, NIK, pendidikan) bisa dilengkapi di menu Orang Tua / Wali.</div>
                 </div>
             </div></div>
             <div class="card mb-3"><div class="card-header">Status Siswa</div><div class="card-body row g-3">
@@ -83,4 +105,6 @@
         <a href="{{ $student->exists ? route('students.show', $student) : route('students.index') }}" class="btn btn-light">Batal</a>
     </div>
 </form>
+<datalist id="dl-religion">@foreach(\App\Models\Student::RELIGIONS as $r)<option value="{{ $r }}">@endforeach</datalist>
+<datalist id="dl-nationality"><option value="Indonesia"><option value="Australia"><option value="Jepang"><option value="Amerika Serikat"><option value="Rusia"><option value="Italia"></datalist>
 @endsection

@@ -22,3 +22,20 @@ Artisan::command('sekolah:setup', function () {
         $this->call('db:seed', ['--force' => true]);
     }
 })->purpose('Siapkan/perbarui struktur database; isi data awal hanya bila database masih kosong');
+
+Artisan::command('sekolah:lengkapi-siswa {file : File master siswa .xlsx, mis. "STUDENTS 2026.xlsx"} {--dry-run : Hanya uji, tidak menyimpan}', function (\App\Services\StudentMasterImporter $importer) {
+    $this->info('Melengkapi data siswa & orang tua...');
+    $result = $importer->run($this->argument('file'), (bool) $this->option('dry-run'));
+    $labels = ['rows' => 'Baris siswa di file', 'updated' => 'Siswa diperbarui', 'created' => 'Siswa baru', 'renamed' => 'Nama dilengkapi',
+        'moved' => 'Ditandai pindah', 'families_created' => 'Data orang tua baru', 'families_updated' => 'Data orang tua dilengkapi'];
+    foreach ($result['stats'] as $k => $v) {
+        $this->line(str_pad($labels[$k] ?? $k, 28).': '.$v);
+    }
+    if ($result['log']) {
+        $this->warn('Perlu dicek:');
+        foreach ($result['log'] as $l) {
+            $this->line('  - '.$l);
+        }
+    }
+    $this->info($this->option('dry-run') ? 'Uji selesai (tidak ada yang disimpan).' : 'Selesai.');
+})->purpose('Lengkapi data siswa & orang tua dari file master siswa (baris merah = pindah)');

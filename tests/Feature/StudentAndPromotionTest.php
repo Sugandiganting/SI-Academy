@@ -12,11 +12,14 @@ class StudentAndPromotionTest extends FinanceTestCase
         $this->post(route('students.store'), [
             'nis' => '2026001', 'name' => 'Ayu Lestari', 'birth_date' => now()->subYears(7)->subMonths(3)->toDateString(),
             'grade_level_id' => GradeLevel::where('code', 'G1')->value('id'), 'status' => 'aktif',
-            'guardian_mode' => 'new', 'new_guardian_name' => 'Made Lestari', 'new_guardian_phone' => '0812 3456 7890',
+            'guardian_mode' => 'new', 'new_mother_name' => 'Made Lestari', 'new_mother_phone' => '0812 3456 7890',
+            'new_father_name' => 'Ketut Lestari', 'nik' => '5171010101190001', 'religion' => 'Hindu', 'allergies' => 'Kacang',
         ])->assertRedirect();
 
         $s = Student::where('nis', '2026001')->first();
-        $this->assertSame('Made Lestari', $s->guardian->name);
+        $this->assertSame('Ketut Lestari & Made Lestari', $s->guardian->name);
+        $this->assertSame('Made Lestari', $s->guardian->mother_name);
+        $this->assertSame('Kacang', $s->allergies);
         $this->assertSame('7 th 3 bln', $s->age);
         $this->assertSame('6281234567890', $s->guardian->whatsappNumber());
     }

@@ -53,16 +53,18 @@ class ReminderService
         $status = 'terkirim';
         $error = null;
         try {
-            if (! $guardian->email) {
+            $emails = $guardian->contactEmails();
+            if (! $emails) {
                 throw new \RuntimeException('Email orang tua kosong.');
             }
-            Mail::to($guardian->email)->send(new ReminderMail($msg['subject'], $msg['body']));
+            // Dikirim ke kontak tagihan, ayah & ibu lainnya ditembuskan (CC)
+            Mail::to($emails[0])->cc(array_slice($emails, 1))->send(new ReminderMail($msg['subject'], $msg['body']));
         } catch (\Throwable $e) {
             $status = 'gagal';
             $error = $e->getMessage();
         }
 
-        return $this->log($guardian, 'email', (string) $guardian->email, $msg, $status, $error);
+        return $this->log($guardian, 'email', implode(', ', $guardian->contactEmails()), $msg, $status, $error);
     }
 
     public function sendWhatsappApi(Guardian $guardian, bool $overdueOnly = false): Reminder

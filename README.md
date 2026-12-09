@@ -9,8 +9,8 @@ di komputer lokal tanpa internet. Semua aset tampilan (Bootstrap, Chart.js, dll.
 | Menu | Isi |
 |---|---|
 | **Dashboard** | Ringkasan pemasukan/pengeluaran bulan ini, total tunggakan, grafik 12 bulan, siswa dengan tunggakan terbesar, tagihan jatuh tempo |
-| **Siswa** | NIS, nama, panggilan, jenis kelamin, tempat/tgl lahir, **umur otomatis**, kelas, orang tua, status (aktif / lulus / tamat / pindah / keluar) **beserta tanggal & keterangan**, riwayat kelas. Impor & ekspor Excel |
-| **Orang Tua** | Nama, telepon/WA, email, alamat. Satu orang tua bisa punya beberapa anak. Tagihan & pengingat dikirim ke orang tua |
+| **Siswa** | NIS, NIK, nama, panggilan, jenis kelamin, tempat/tgl lahir, **umur otomatis**, kewarganegaraan, agama, anak ke-, alergi/kesehatan, tinggi/berat, kontak darurat, kelas, orang tua, status (aktif / lulus / tamat / pindah / keluar) **beserta tanggal & keterangan**, riwayat kelas. Impor & ekspor Excel |
+| **Orang Tua** | Data ayah & ibu (nama, HP, email, pekerjaan, NIK/paspor, pendidikan, tahun lahir) + kontak penagihan. Kakak-adik satu data orang tua; email pengingat dikirim ke ayah & ibu |
 | **Tagihan** | Tagihan per siswa dengan banyak item biaya, diskon persen (boleh gabungan, mis. 35% dengan keterangan "25% + 10%") atau nominal, **cicilan bebas berapa kali**, cetak tagihan |
 | **Tagihan Massal** | Untuk biaya harian/insidental (catering, field trip, dll.): pilih kelas → centang siswa yang ikut → simpan sekaligus. Bisa digabung ke tagihan dengan judul sama (mis. "Catering Desember 2026") |
 | **Pembayaran** | Bayar per siswa, per orang tua (beberapa anak sekaligus) atau pemasukan lain. Alokasi otomatis ke item tertunggak, **nomor kwitansi otomatis** (format diatur sendiri), cetak kwitansi + terbilang, kirim kwitansi via email, pembatalan (void) dengan alasan |
@@ -169,6 +169,25 @@ Catatan:
 
 - Saldo awal dialokasikan berurutan (Registration → Matriculation → Building → Annual → Tuition → Uniform), karena Excel tidak mencatat komponen mana yang sudah dibayar. Total per siswa sudah benar; rincian per komponen hanya perkiraan dan bisa disesuaikan.
 - Impor hanya bisa dilakukan sekali (pada database baru) agar data tidak dobel.
+
+## Melengkapi data siswa & orang tua dari file master siswa
+
+File master siswa sekolah (mis. `STUDENTS 2026.xlsx`, kolom Full Name, DOB, Father's Name, Mother's Phone Number, dst.)
+bisa dipakai untuk melengkapi data siswa dan orang tua:
+
+```bash
+php artisan sekolah:lengkapi-siswa "/path/ke/STUDENTS 2026.xlsx" --dry-run
+```
+```bash
+php artisan sekolah:lengkapi-siswa "/path/ke/STUDENTS 2026.xlsx"
+```
+
+- `--dry-run` hanya menguji dan menampilkan hal yang perlu dicek, tanpa menyimpan.
+- Kolom dikenali dari judulnya, urutan kolom boleh berbeda.
+- Baris dengan **nama berlatar merah** dianggap siswa **pindah**.
+- Siswa dicocokkan dengan nama (nama di sistem yang lebih pendek dicocokkan dalam kelas yang sama); yang belum ada ditambahkan.
+- Kakak-adik dengan no. HP / email / nama ayah & ibu yang sama digabung menjadi satu data orang tua.
+- Aman dijalankan ulang; data orang tua yang sudah diubah manual tidak ditimpa.
 
 ## Backup
 
