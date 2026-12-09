@@ -35,6 +35,20 @@ di komputer lokal tanpa internet. Semua aset tampilan (Bootstrap, Chart.js, dll.
 
 Peran baru bisa ditambahkan di `config/permissions.php` (daftar izin per peran).
 
+## Cara paling mudah (MacBook)
+
+1. Unduh kode sekali saja (Terminal):
+   ```bash
+   cd ~/Documents && git clone https://github.com/Sugandiganting/SI-Academy.git
+   ```
+2. Buka Finder → **Documents → SI-Academy** → klik dua kali **`Jalankan-Sekolah.command`**.
+   (Bila muncul peringatan keamanan: klik kanan file → **Open** → **Open**.)
+3. Browser terbuka otomatis ke sistem. Jangan tutup jendela Terminal selama dipakai.
+
+File tersebut otomatis: memasang PHP & Composer bila belum ada, menyiapkan database pada pemakaian pertama,
+mengambil versi terbaru dari GitHub, **membuat backup data setiap kali dijalankan** (30 terakhir di `database/backups`),
+lalu membuka website. Agar lebih praktis, seret file itu ke Dock atau buat alias di Desktop.
+
 ## Instalasi di komputer lokal
 
 ### Pilihan 1 — Windows dengan Laragon (paling mudah)

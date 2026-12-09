@@ -14,3 +14,11 @@ Artisan::command('sekolah:import-legacy {summary : File "Pembayaran Uang Sekolah
     }
     $this->info('Selesai.');
 })->purpose('Impor siswa, tagihan, dan pemasukan dari file Excel lama sekolah');
+
+Artisan::command('sekolah:setup', function () {
+    $this->call('migrate', ['--force' => true]);
+    if (\App\Models\User::count() === 0) {
+        $this->info('Database baru: mengisi data awal (kelas, jenis biaya, akun admin)...');
+        $this->call('db:seed', ['--force' => true]);
+    }
+})->purpose('Siapkan/perbarui struktur database; isi data awal hanya bila database masih kosong');
