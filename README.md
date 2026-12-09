@@ -35,9 +35,9 @@ di komputer lokal tanpa internet. Semua aset tampilan (Bootstrap, Chart.js, dll.
 
 Peran baru bisa ditambahkan di `config/permissions.php` (daftar izin per peran).
 
-## Instalasi di komputer lokal (Windows)
+## Instalasi di komputer lokal
 
-### Pilihan 1 — Laragon (paling mudah)
+### Pilihan 1 — Windows dengan Laragon (paling mudah)
 
 1. Unduh & pasang **Laragon Full** (sudah berisi PHP, Composer, MySQL): https://laragon.org/download
    Pastikan versi PHP **8.3 atau lebih baru** (Menu Laragon → PHP → Version).
@@ -64,6 +64,45 @@ composer run setup
 
 ```bash
 php artisan serve
+```
+
+### Pilihan 3 — MacBook (macOS)
+
+1. Buka **Terminal** (Cmd + Spasi → ketik "Terminal").
+2. Pasang Homebrew (lewati bila sudah ada), ikuti petunjuknya sampai selesai:
+   ```bash
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   ```
+   Untuk Mac chip Apple (M1/M2/M3/M4), aktifkan perintah `brew`:
+   ```bash
+   echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile && eval "$(/opt/homebrew/bin/brew shellenv)"
+   ```
+3. Pasang PHP, Composer dan Git:
+   ```bash
+   brew install php composer git
+   ```
+4. Unduh kode dari GitHub & pasang:
+   ```bash
+   cd ~/Documents && git clone https://github.com/Sugandiganting/SI-Academy.git && cd SI-Academy
+   ```
+   ```bash
+   composer run setup
+   ```
+5. Jalankan, lalu buka **http://127.0.0.1:8000**:
+   ```bash
+   php artisan serve
+   ```
+   Hentikan dengan **Ctrl + C**. Untuk memakai lagi esok hari: buka Terminal → `cd ~/Documents/SI-Academy` → `php artisan serve`.
+
+### Memperbarui ke versi terbaru
+
+Data tidak hilang saat memperbarui (database ada di `database/database.sqlite` dan tidak ikut GitHub).
+
+```bash
+git pull
+```
+```bash
+composer install && php artisan migrate --force
 ```
 
 ### Login awal
