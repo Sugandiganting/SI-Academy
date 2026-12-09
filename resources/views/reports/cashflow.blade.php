@@ -3,7 +3,8 @@
 @section('content')
 @include('reports._header', ['title' => 'Arus Kas (Pemasukan vs Pengeluaran)'])
 <form class="row g-2 mb-3 align-items-end no-print">@include('partials.period-filter')
-    <div class="col-auto"><button class="btn btn-sm btn-outline-secondary">Tampilkan</button></div></form>
+    @include('partials.search-actions')
+</form>
 <div class="row g-3">
     <div class="col-lg-8"><div class="card">
         <div class="table-responsive"><table class="table table-sm table-hover mb-0">

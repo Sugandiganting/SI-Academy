@@ -10,7 +10,7 @@
 </div>
 <form class="row g-2 mb-3 align-items-end">
     @include('partials.period-filter')
-    <div class="col-md-3"><label class="form-label">Cari</label><input name="q" value="{{ request('q') }}" class="form-control form-control-sm" placeholder="Kwitansi, siswa, pembayar, catatan..."></div>
+    <div class="col-md-3">@include('partials.search-input', ['label' => 'Cari', 'placeholder' => 'Kwitansi, siswa, pembayar, catatan...'])</div>
     <div class="col-auto"><label class="form-label">Metode</label><select name="method" class="form-select form-select-sm">
         <option value="">Semua</option>
         @foreach($methods as $m)<option value="{{ $m->id }}" @selected(request('method') == $m->id)>{{ $m->name }}</option>@endforeach
@@ -22,7 +22,7 @@
     <div class="col-auto"><label class="form-label">Tampilkan</label><select name="show" class="form-select form-select-sm">
         <option value="">Sah</option><option value="batal" @selected(request('show') === 'batal')>Dibatalkan</option>
     </select></div>
-    <div class="col-auto"><button class="btn btn-sm btn-outline-secondary"><i class="bi bi-funnel"></i> Filter</button></div>
+    @include('partials.search-actions')
 </form>
 <div class="card">
     <div class="card-header">Total periode ini: <span class="text-success">{{ rupiah($total) }}</span></div>

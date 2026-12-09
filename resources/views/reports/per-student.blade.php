@@ -5,7 +5,8 @@
 <form class="row g-2 mb-3 align-items-end no-print">@include('partials.period-filter')
     <div class="col-auto"><label class="form-label">Kelas</label><select name="grade" class="form-select form-select-sm">
         <option value="">Semua</option>@foreach($grades as $g)<option value="{{ $g->id }}" @selected(request('grade') == $g->id)>{{ $g->code }}</option>@endforeach</select></div>
-    <div class="col-auto"><button class="btn btn-sm btn-outline-secondary">Tampilkan</button></div></form>
+    @include('partials.search-actions')
+</form>
 <div class="card">
     <div class="table-responsive" style="max-height:70vh"><table class="table table-sm table-bordered table-hover mb-0 small">
         <thead class="sticky-top"><tr><th>Siswa</th><th>Kelas</th>@foreach($fees as $f)<th class="money">{{ $f->name }}</th>@endforeach<th class="money">Total</th></tr></thead>

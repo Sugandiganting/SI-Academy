@@ -31,7 +31,7 @@
         <option value="belum" @selected(request('match') === 'belum')>Belum dicocokkan</option>
         <option value="sudah" @selected(request('match') === 'sudah')>Sudah dicocokkan</option>
     </select></div>
-    <div class="col-auto"><button class="btn btn-sm btn-outline-secondary"><i class="bi bi-funnel"></i> Tampilkan</button></div>
+    @include('partials.search-actions', ['keep' => ['account' => $account->id]])
 </form>
 @php $in = $rows->sum('amount_in'); @endphp
 @php $out = $rows->sum('amount_out'); @endphp

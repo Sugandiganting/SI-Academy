@@ -6,8 +6,8 @@
     @can('master')<a href="{{ route('guardians.create') }}" class="btn btn-brand btn-sm ms-auto"><i class="bi bi-plus-lg"></i> Tambah</a>@endcan
 </div>
 <form class="row g-2 mb-3">
-    <div class="col-md-4"><input name="q" value="{{ request('q') }}" class="form-control form-control-sm" placeholder="Cari nama, telepon, email, atau nama anak..."></div>
-    <div class="col-auto"><button class="btn btn-sm btn-outline-secondary"><i class="bi bi-search"></i> Cari</button></div>
+    <div class="col-md-4">@include('partials.search-input', ['placeholder' => 'Cari nama, telepon, email, atau nama anak...'])</div>
+    @include('partials.search-actions')
 </form>
 <div class="card">
     <div class="table-responsive"><table class="table table-hover mb-0">

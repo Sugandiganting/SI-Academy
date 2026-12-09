@@ -45,7 +45,11 @@
                 <option value="">Semua kelas</option>
                 @foreach($grades as $g)<option value="{{ $g->id }}">{{ $g->code }} - {{ $g->name }}</option>@endforeach
             </select>
-            <input class="form-control form-control-sm" style="width:200px" placeholder="Cari nama..." x-model="search">
+            <div class="input-group input-group-sm" style="width:240px">
+                <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+                <input type="text" class="form-control" placeholder="Cari nama siswa..." x-model="search" @keydown.enter.prevent>
+                <button type="button" class="btn btn-outline-secondary" x-show="search" @click="search = ''" title="Hapus pencarian"><i class="bi bi-x-lg"></i></button>
+            </div>
             <button type="button" class="btn btn-sm btn-outline-secondary" @click="setVisible(true)">Centang yang tampil</button>
             <button type="button" class="btn btn-sm btn-outline-secondary" @click="setVisible(false)">Hapus centang</button>
             <span class="ms-auto small">Terpilih: <strong x-text="selected().length"></strong> siswa · Total: <strong x-text="fmtRp(total())"></strong></span>

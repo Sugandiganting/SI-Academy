@@ -11,7 +11,7 @@
     @endcan
 </div>
 <form class="row g-2 mb-3 align-items-end">
-    <div class="col-md-3"><input name="q" value="{{ request('q') }}" class="form-control form-control-sm" placeholder="Cari no. tagihan, judul, siswa..."></div>
+    <div class="col-md-3">@include('partials.search-input', ['placeholder' => 'Cari no. tagihan, judul, siswa...'])</div>
     <div class="col-auto"><select name="status" class="form-select form-select-sm">
         <option value="">Semua status</option>
         <option value="belum_lunas" @selected(request('status') === 'belum_lunas')>Belum lunas (semua)</option>
@@ -30,7 +30,7 @@
         @foreach($fees as $f)<option value="{{ $f->id }}" @selected(request('fee') == $f->id)>{{ $f->name }}</option>@endforeach
     </select></div>
     <div class="col-auto form-check ms-2"><input type="checkbox" class="form-check-input" name="overdue" value="1" id="od" @checked(request('overdue'))><label for="od" class="form-check-label small">Lewat jatuh tempo</label></div>
-    <div class="col-auto"><button class="btn btn-sm btn-outline-secondary"><i class="bi bi-funnel"></i> Filter</button></div>
+    @include('partials.search-actions')
 </form>
 <div class="row g-2 mb-3">
     <div class="col-md-4"><div class="card"><div class="card-body py-2 small">Total tagihan: <strong>{{ rupiah($totals->total) }}</strong></div></div></div>

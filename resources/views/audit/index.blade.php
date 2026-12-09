@@ -7,8 +7,8 @@
         @foreach($users as $u)<option value="{{ $u->id }}" @selected(request('user') == $u->id)>{{ $u->name }}</option>@endforeach</select></div>
     <div class="col-auto"><select name="type" class="form-select form-select-sm"><option value="">Semua data</option>
         @foreach($types as $t)<option @selected(request('type') === $t)>{{ $t }}</option>@endforeach</select></div>
-    <div class="col-md-3"><input name="q" value="{{ request('q') }}" class="form-control form-control-sm" placeholder="Cari keterangan..."></div>
-    <div class="col-auto"><button class="btn btn-sm btn-outline-secondary">Filter</button></div>
+    <div class="col-md-3">@include('partials.search-input', ['placeholder' => 'Cari keterangan...'])</div>
+    @include('partials.search-actions')
 </form>
 <div class="card"><div class="table-responsive"><table class="table table-sm mb-0 small">
     <thead><tr><th>Waktu</th><th>Pengguna</th><th>Aksi</th><th>Data</th><th>Perubahan</th></tr></thead>

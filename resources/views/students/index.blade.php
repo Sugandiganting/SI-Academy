@@ -12,7 +12,7 @@
     </div>
 </div>
 <form class="row g-2 mb-3 align-items-end">
-    <div class="col-md-4"><input name="q" value="{{ request('q') }}" class="form-control form-control-sm" placeholder="Cari nama / panggilan / NIS..."></div>
+    <div class="col-md-4">@include('partials.search-input', ['placeholder' => 'Cari nama / panggilan / NIS...'])</div>
     <div class="col-auto">
         <select name="grade" class="form-select form-select-sm">
             <option value="">Semua kelas</option>
@@ -25,7 +25,7 @@
             @foreach(\App\Models\Student::STATUSES as $k => $v)<option value="{{ $k }}" @selected($status === $k)>{{ $v }}</option>@endforeach
         </select>
     </div>
-    <div class="col-auto"><button class="btn btn-sm btn-outline-secondary"><i class="bi bi-funnel"></i> Filter</button></div>
+    @include('partials.search-actions')
 </form>
 <div class="card">
     <div class="table-responsive"><table class="table table-hover mb-0">

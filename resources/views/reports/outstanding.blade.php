@@ -10,7 +10,7 @@
     <div class="col-auto"><label class="form-label">Jenis Biaya</label><select name="fee" class="form-select form-select-sm">
         <option value="">Semua</option>@foreach($fees as $f)<option value="{{ $f->id }}" @selected(request('fee') == $f->id)>{{ $f->name }}</option>@endforeach</select></div>
     <div class="col-auto form-check ms-2"><input type="checkbox" class="form-check-input" name="overdue" value="1" id="od" @checked(request('overdue'))><label class="form-check-label small" for="od">Hanya yang lewat jatuh tempo</label></div>
-    <div class="col-auto"><button class="btn btn-sm btn-outline-secondary">Tampilkan</button></div>
+    @include('partials.search-actions')
 </form>
 <div class="row g-3 mb-3">
     <div class="col-md-3"><div class="card stat-card"><div class="card-body"><div class="label">Siswa</div><div class="value">{{ $students->count() }}</div></div></div></div>
